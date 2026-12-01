@@ -1,0 +1,248 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_6bw2v"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/player.png" id="3_6bw2v"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="4_interaction"]
+
+[sub_resource type="RectangleShape2D" id="BedShape"]
+size = Vector2(120, 45)
+
+[sub_resource type="CircleShape2D" id="InteractionShape"]
+radius = 65.0
+
+[sub_resource type="RectangleShape2D" id="HorizontalWall"]
+size = Vector2(900, 20)
+
+[sub_resource type="RectangleShape2D" id="VerticalWall"]
+size = Vector2(20, 440)
+
+[sub_resource type="RectangleShape2D" id="PartitionShape"]
+size = Vector2(35, 230)
+
+[sub_resource type="RectangleShape2D" id="PlayerShape"]
+size = Vector2(28, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kem5a"]
+atlas = ExtResource("3_6bw2v")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxmxl"]
+atlas = ExtResource("3_6bw2v")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4w22"]
+atlas = ExtResource("3_6bw2v")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_884kg"]
+atlas = ExtResource("3_6bw2v")
+region = Rect2(16, 32, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fxmd3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kem5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxmxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4w22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_884kg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Main" type="Node2D" unique_id=918208971]
+script = ExtResource("1_6bw2v")
+
+[node name="Floor" type="Polygon2D" parent="." unique_id=1591407986]
+color = Color(0.15, 0.22, 0.24, 1)
+polygon = PackedVector2Array(40, 120, 920, 120, 920, 560, 40, 560)
+
+[node name="Bed" type="StaticBody2D" parent="." unique_id=1167937514]
+position = Vector2(230, 330)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed" unique_id=166767697]
+shape = SubResource("BedShape")
+
+[node name="Visual" type="Polygon2D" parent="Bed" unique_id=2023335477]
+color = Color(0.29, 0.35, 0.41, 1)
+polygon = PackedVector2Array(-60, -22.5, 60, -22.5, 60, 22.5, -60, 22.5)
+
+[node name="Clue" type="Area2D" parent="." unique_id=1544192880]
+position = Vector2(245, 225)
+collision_layer = 0
+script = ExtResource("4_interaction")
+display_name = "Patient note"
+description = "You found a patient note. It mentions a visitor pass at reception."
+interaction_type = "clue"
+clue_id = "patient_note"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Clue" unique_id=1216943830]
+position = Vector2(-67, 9)
+shape = SubResource("InteractionShape")
+
+[node name="Visual" type="Polygon2D" parent="Clue" unique_id=1215826759]
+position = Vector2(-67, 9)
+color = Color(0.93, 0.8, 0.47, 1)
+polygon = PackedVector2Array(-12, -10, 12, -10, 12, 10, -12, 10)
+
+[node name="Label" type="Label" parent="Clue" unique_id=1788452642]
+offset_left = -112.0
+offset_top = -33.0
+offset_right = -16.0
+offset_bottom = 9.0
+text = "Patient note"
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=600785410]
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=1365865294]
+position = Vector2(480, 120)
+shape = SubResource("HorizontalWall")
+
+[node name="TopVisual" type="Polygon2D" parent="Walls" unique_id=806902683]
+color = Color(0.38, 0.49, 0.51, 1)
+polygon = PackedVector2Array(30, 110, 930, 110, 930, 130, 30, 130)
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=1225332899]
+position = Vector2(480, 560)
+shape = SubResource("HorizontalWall")
+
+[node name="BottomVisual" type="Polygon2D" parent="Walls" unique_id=1496722768]
+color = Color(0.38, 0.49, 0.51, 1)
+polygon = PackedVector2Array(30, 550, 930, 550, 930, 570, 30, 570)
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1734007831]
+position = Vector2(40, 340)
+shape = SubResource("VerticalWall")
+
+[node name="LeftVisual" type="Polygon2D" parent="Walls" unique_id=1800426813]
+color = Color(0.38, 0.49, 0.51, 1)
+polygon = PackedVector2Array(30, 120, 50, 120, 50, 560, 30, 560)
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1934613858]
+position = Vector2(920, 340)
+shape = SubResource("VerticalWall")
+
+[node name="RightVisual" type="Polygon2D" parent="Walls" unique_id=1381512612]
+color = Color(0.38, 0.49, 0.51, 1)
+polygon = PackedVector2Array(910, 120, 930, 120, 930, 560, 910, 560)
+
+[node name="Partition" type="CollisionShape2D" parent="Walls" unique_id=822846757]
+position = Vector2(440, 285)
+shape = SubResource("PartitionShape")
+
+[node name="PartitionVisual" type="Polygon2D" parent="Walls" unique_id=1579245347]
+color = Color(0.38, 0.49, 0.51, 1)
+polygon = PackedVector2Array(422.5, 170, 457.5, 170, 457.5, 400, 422.5, 400)
+
+[node name="Nurse" type="Area2D" parent="." unique_id=2096955841]
+position = Vector2(670, 235)
+collision_layer = 0
+script = ExtResource("4_interaction")
+display_name = "Nurse"
+description = "Nurse: The door on your right leads to the hallway."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nurse" unique_id=134442554]
+shape = SubResource("InteractionShape")
+
+[node name="Visual" type="Polygon2D" parent="Nurse" unique_id=673687395]
+color = Color(0.55, 0.78, 0.8, 1)
+polygon = PackedVector2Array(-14, -17, 14, -17, 14, 17, -14, 17)
+
+[node name="Label" type="Label" parent="Nurse" unique_id=1916721468]
+offset_left = -20.0
+offset_top = -48.0
+text = "Nurse"
+
+[node name="Exit" type="Area2D" parent="." unique_id=832463899]
+position = Vector2(880, 445)
+collision_layer = 0
+script = ExtResource("4_interaction")
+display_name = "Door to hallway"
+interaction_type = "door"
+target_room = "res://scenes/rooms/hallway.tscn"
+target_spawn = Vector2(200, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=583823000]
+shape = SubResource("InteractionShape")
+
+[node name="Visual" type="Polygon2D" parent="Exit" unique_id=562082816]
+color = Color(0.72, 0.53, 0.44, 1)
+polygon = PackedVector2Array(-15, -45, 15, -45, 15, 45, -15, 45)
+
+[node name="Label" type="Label" parent="Exit" unique_id=1138694009]
+offset_left = -14.0
+offset_top = -74.0
+text = "Exit"
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1745402478]
+position = Vector2(140, 440)
+motion_mode = 1
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=421034512]
+position = Vector2(10, 33)
+shape = SubResource("PlayerShape")
+
+[node name="Visual" type="Polygon2D" parent="Player" unique_id=718849341]
+visible = false
+color = Color(0.86, 0.87, 0.64, 1)
+polygon = PackedVector2Array(-12, -14, 12, -14, 12, 14, -12, 14)
+
+[node name="Label" type="Label" parent="Player" unique_id=112357676]
+offset_left = -14.0
+offset_top = -38.0
+text = "You"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=479718985]
+position = Vector2(9.000002, 30.499992)
+scale = Vector2(2.6249998, 2.9062498)
+sprite_frames = SubResource("SpriteFrames_fxmd3")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1168213456]
+
+[node name="Title" type="Label" parent="UI" unique_id=661646284]
+offset_left = 40.0
+offset_top = 12.0
+theme_override_font_sizes/font_size = 26
+text = "On The Wall"
+
+[node name="Objective" type="Label" parent="UI" unique_id=1945263391]
+offset_left = 40.0
+offset_top = 52.0
+theme_override_font_sizes/font_size = 20
+text = "Explore the ward and look for a clue."
+
+[node name="Inventory" type="Label" parent="UI" unique_id=1266228243]
+offset_left = 40.0
+offset_top = 84.0
+text = "Clues: none"
+
+[node name="Message" type="Label" parent="UI" unique_id=368973139]
+offset_left = 40.0
+offset_top = 578.0
+offset_right = 920.0
+offset_bottom = 606.0
+text = "Walk up to an object or person and press E."
+
+[node name="Controls" type="Label" parent="UI" unique_id=60234179]
+offset_left = 40.0
+offset_top = 610.0
+text = "Arrows / WASD: move    Shift: sprint    E / Z: interact    X / Esc: menu    R: restart"
+
+[node name="ExamineArea" type="Area2D" parent="Bed"]
+collision_layer = 0
+script = ExtResource("4_interaction")
+display_name = "Bed"
+description = "The bed is empty. A folded blanket rests at its foot."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed/ExamineArea"]
+shape = SubResource("InteractionShape")

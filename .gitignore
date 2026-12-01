@@ -9,3 +9,11 @@ exports/
 # Operating-system files
 .DS_Store
 Thumbs.db
+
+# Local test data and editor logs
+.test-output/
+*.log
+
+# Local recordings and packaged builds
+output.ogv
+*.zip

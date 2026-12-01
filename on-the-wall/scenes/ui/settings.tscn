@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/settings_icon.png" id="2_nkug2"]
+
+[node name="Settings" type="Control" unique_id=1653767297]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1131776953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2, 0.21, 0.31, 1)
+
+[node name="Back" type="Button" parent="." unique_id=1645976189]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 35.0
+offset_right = 170.0
+offset_bottom = 95.0
+focus_neighbor_bottom = NodePath("../Volume")
+focus_next = NodePath("../Volume")
+theme_override_colors/font_color = Color(0.9, 0.29, 0.21, 1)
+text = "< Back"
+flat = true
+
+[node name="Title" type="Label" parent="." unique_id=659610557]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 10.0
+offset_right = 535.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 54
+text = "Settings"
+
+[node name="AudioTitle" type="Label" parent="." unique_id=1551250698]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 205.0
+theme_override_font_sizes/font_size = 38
+text = "Audio"
+
+[node name="Volume" type="HSlider" parent="." unique_id=173541361]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 345.0
+offset_right = 435.0
+offset_bottom = 385.0
+focus_neighbor_top = NodePath("../Back")
+focus_previous = NodePath("../Back")
+value = 100.0
+
+[node name="VolumeText" type="Label" parent="." unique_id=1559444951]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 420.0
+text = "Volume: 100%"
+
+[node name="ControlsTitle" type="Label" parent="." unique_id=905180055]
+layout_mode = 0
+offset_left = 605.0
+offset_top = 205.0
+theme_override_font_sizes/font_size = 38
+text = "Controls"
+
+[node name="Keybinds" type="VBoxContainer" parent="."]
+offset_left = 530.0
+offset_top = 260.0
+offset_right = 925.0
+offset_bottom = 532.0
+theme_override_constants/separation = 4
+
+[node name="move_left" type="Button" parent="Keybinds"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Move left"
+
+[node name="move_right" type="Button" parent="Keybinds"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Move right"
+
+[node name="move_up" type="Button" parent="Keybinds"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Move up"
+
+[node name="move_down" type="Button" parent="Keybinds"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Move down"
+
+[node name="interact" type="Button" parent="Keybinds"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Interact"
+
+[node name="sprint" type="Button" parent="Keybinds"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Sprint"
+
+[node name="restart" type="Button" parent="Keybinds"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Restart room"
+
+[node name="menu" type="Button" parent="Keybinds"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Back to menu"
+
+[node name="ResetControls" type="Button" parent="."]
+offset_left = 530.0
+offset_top = 542.0
+offset_right = 925.0
+offset_bottom = 575.0
+text = "Reset controls"
+
+[node name="Help" type="Label" parent="." unique_id=621829903]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 585.0
+offset_right = 925.0
+offset_bottom = 635.0
+theme_override_font_sizes/font_size = 18
+text = "Select an action, then press its new key. Esc always cancels."
+autowrap_mode = 2
+
+[node name="SettingsIcon" type="Sprite2D" parent="." unique_id=795095824]
+position = Vector2(248, 81.75)
+scale = Vector2(1.0833334, 1.278761)
+texture = ExtResource("2_nkug2")
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="Volume" to="." method="_on_volume_value_changed"]
+[connection signal="pressed" from="ResetControls" to="." method="_on_reset_pressed"]

@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/ward.tscn" id="1"]
+
+[node name="Hallway" instance=ExtResource("1")]
+room_name = "Hallway"
+
+[node name="Floor" parent="."]
+color = Color(0.22, 0.25, 0.3, 1)
+
+[node name="Bed" parent="."]
+position = Vector2(650, 380)
+
+[node name="ExamineArea" parent="Bed"]
+display_name = "Reception desk"
+description = "The reception desk is unattended. A visitor pass has been left nearby."
+
+[node name="Clue" parent="."]
+position = Vector2(720, 250)
+display_name = "Visitor pass"
+description = "You picked up a visitor pass from reception."
+clue_id = "visitor_pass"
+
+[node name="Label" parent="Clue"]
+text = "Visitor pass"
+
+[node name="Partition" parent="Walls"]
+disabled = true
+
+[node name="PartitionVisual" parent="Walls"]
+visible = false
+
+[node name="Nurse" parent="."]
+visible = false
+monitoring = false
+
+[node name="Exit" parent="."]
+position = Vector2(100, 445)
+display_name = "Door to ward"
+target_room = "res://scenes/rooms/ward.tscn"
+target_spawn = Vector2(750, 410)
+
+[node name="Label" parent="Exit"]
+text = "Ward"
+
+[node name="Player" parent="."]
+position = Vector2(200, 400)
