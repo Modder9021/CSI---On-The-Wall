@@ -14,16 +14,17 @@ func _ready():
 		hide()
 
 
-func interact(room):
-	if interaction_type == "door":
-		if GameState.change_room(target_room, target_spawn) != OK:
+func interact(room, changing_rooms=false):
+	if interaction_type == "door" and changing_rooms:
+		if await GameState.change_room(room, target_room, target_spawn) != OK:
 			room.show_message("That room could not be opened.")
-	elif interaction_type == "clue":
-		if GameState.clues.has(clue_id):
-			return
-		GameState.clues[clue_id] = display_name
-		hide()
-		room.update_inventory()
-		room.show_message(description)
-	else:
-		room.show_message(description)
+	elif interaction_type != "door":
+		if interaction_type == "clue":
+			if GameState.clues.has(clue_id):
+				return
+			GameState.clues[clue_id] = display_name
+			hide()
+			room.update_inventory()
+			room.show_message(description)
+		else:
+			room.show_message(description)

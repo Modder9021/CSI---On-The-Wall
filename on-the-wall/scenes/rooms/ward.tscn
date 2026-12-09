@@ -1,15 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cq3nij7bvqn8h"]
 
-[ext_resource type="Script" path="res://scripts/room.gd" id="1_6bw2v"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/characters/player.png" id="3_6bw2v"]
-[ext_resource type="Script" path="res://scripts/interactable.gd" id="4_interaction"]
+[ext_resource type="Script" uid="uid://cvo1r2cmxy0ih" path="res://scripts/room.gd" id="1_6bw2v"]
+[ext_resource type="Script" uid="uid://dv7witgnnvn5c" path="res://scripts/player.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://br63p7j5pu7c2" path="res://assets/characters/player.png" id="3_6bw2v"]
+[ext_resource type="Script" uid="uid://no1fnfbdlmmu" path="res://scripts/interactable.gd" id="4_interaction"]
+[ext_resource type="PackedScene" uid="uid://cdv2mwf7ngsho" path="res://scenes/ui/fade.tscn" id="5_dy1sk"]
 
 [sub_resource type="RectangleShape2D" id="BedShape"]
 size = Vector2(120, 45)
 
-[sub_resource type="CircleShape2D" id="InteractionShape"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ordoi"]
 radius = 65.0
+
+[sub_resource type="CircleShape2D" id="InteractionShape"]
+radius = 56.008926
 
 [sub_resource type="RectangleShape2D" id="HorizontalWall"]
 size = Vector2(900, 20)
@@ -20,8 +24,14 @@ size = Vector2(20, 440)
 [sub_resource type="RectangleShape2D" id="PartitionShape"]
 size = Vector2(35, 230)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_dy1sk"]
+radius = 59.135437
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6f68"]
+size = Vector2(37, 98)
+
 [sub_resource type="RectangleShape2D" id="PlayerShape"]
-size = Vector2(28, 88)
+size = Vector2(28, 55)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kem5a"]
 atlas = ExtResource("3_6bw2v")
@@ -75,6 +85,15 @@ shape = SubResource("BedShape")
 [node name="Visual" type="Polygon2D" parent="Bed" unique_id=2023335477]
 color = Color(0.29, 0.35, 0.41, 1)
 polygon = PackedVector2Array(-60, -22.5, 60, -22.5, 60, 22.5, -60, 22.5)
+
+[node name="ExamineArea" type="Area2D" parent="Bed" unique_id=2076599491]
+collision_layer = 0
+script = ExtResource("4_interaction")
+display_name = "Bed"
+description = "The bed is empty. A folded blanket rests at its foot."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed/ExamineArea" unique_id=658603150]
+shape = SubResource("CircleShape2D_ordoi")
 
 [node name="Clue" type="Area2D" parent="." unique_id=1544192880]
 position = Vector2(245, 225)
@@ -151,7 +170,7 @@ display_name = "Nurse"
 description = "Nurse: The door on your right leads to the hallway."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Nurse" unique_id=134442554]
-shape = SubResource("InteractionShape")
+shape = SubResource("CircleShape2D_dy1sk")
 
 [node name="Visual" type="Polygon2D" parent="Nurse" unique_id=673687395]
 color = Color(0.55, 0.78, 0.8, 1)
@@ -169,10 +188,10 @@ script = ExtResource("4_interaction")
 display_name = "Door to hallway"
 interaction_type = "door"
 target_room = "res://scenes/rooms/hallway.tscn"
-target_spawn = Vector2(200, 400)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=583823000]
-shape = SubResource("InteractionShape")
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_a6f68")
 
 [node name="Visual" type="Polygon2D" parent="Exit" unique_id=562082816]
 color = Color(0.72, 0.53, 0.44, 1)
@@ -189,7 +208,7 @@ motion_mode = 1
 script = ExtResource("2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=421034512]
-position = Vector2(10, 33)
+position = Vector2(10, 49.5)
 shape = SubResource("PlayerShape")
 
 [node name="Visual" type="Polygon2D" parent="Player" unique_id=718849341]
@@ -238,11 +257,4 @@ offset_left = 40.0
 offset_top = 610.0
 text = "Arrows / WASD: move    Shift: sprint    E / Z: interact    X / Esc: menu    R: restart"
 
-[node name="ExamineArea" type="Area2D" parent="Bed"]
-collision_layer = 0
-script = ExtResource("4_interaction")
-display_name = "Bed"
-description = "The bed is empty. A folded blanket rests at its foot."
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed/ExamineArea"]
-shape = SubResource("InteractionShape")
+[node name="Fade" parent="UI" unique_id=104365174 instance=ExtResource("5_dy1sk")]

@@ -13,7 +13,7 @@ var clues = {}
 var current_room = "res://scenes/rooms/ward.tscn"
 var player_position = Vector2.ZERO
 var has_position = false
-
+var transitioning = false
 
 func _ready():
 	# UI navigation stays separate from the player's controls.
@@ -100,16 +100,19 @@ func new_game():
 	return get_tree().change_scene_to_file(current_room)
 
 
-func change_room(path, spawn):
+func change_room(prev_room, path, spawn):
 	if not ResourceLoader.exists(path):
 		return ERR_FILE_NOT_FOUND
-	var error = get_tree().change_scene_to_file(path)
-	if error == OK:
-		current_room = path
-		player_position = spawn
-		has_position = true
-	return error
-
+	transitioning = true
+	# assuming there's no need for var error since the previous if statement should stop it from being OK anyways
+	# correct me if i'm wrong - JustCoding8790
+	await prev_room.fade_screen(1.0)
+	get_tree().change_scene_to_file.call_deferred(path)
+	current_room = path
+	player_position = spawn
+	has_position = true
+	transitioning = false
+	return OK
 
 func remember_player(player):
 	current_room = get_tree().current_scene.scene_file_path
