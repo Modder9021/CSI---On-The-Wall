@@ -1,47 +1,50 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bqqneb6fayfq5"]
 
-[ext_resource type="PackedScene" path="res://scenes/rooms/ward.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://cq3nij7bvqn8h" path="res://scenes/rooms/ward.tscn" id="1"]
 
-[node name="Hallway" instance=ExtResource("1")]
+[node name="Hallway" unique_id=353584648 instance=ExtResource("1")]
 room_name = "Hallway"
 
-[node name="Floor" parent="."]
+[node name="Floor" parent="." index="0" unique_id=1591407986]
 color = Color(0.22, 0.25, 0.3, 1)
 
-[node name="Bed" parent="."]
+[node name="Bed" parent="." index="1" unique_id=1167937514]
 position = Vector2(650, 380)
 
-[node name="ExamineArea" parent="Bed"]
+[node name="ExamineArea" parent="Bed" index="2" unique_id=2076599491]
 display_name = "Reception desk"
 description = "The reception desk is unattended. A visitor pass has been left nearby."
 
-[node name="Clue" parent="."]
+[node name="Clue" parent="." index="2" unique_id=1544192880]
 position = Vector2(720, 250)
 display_name = "Visitor pass"
 description = "You picked up a visitor pass from reception."
 clue_id = "visitor_pass"
 
-[node name="Label" parent="Clue"]
+[node name="Label" parent="Clue" index="2" unique_id=1788452642]
 text = "Visitor pass"
 
-[node name="Partition" parent="Walls"]
+[node name="Partition" parent="Walls" parent_id_path=PackedInt32Array(600785410) index="8" unique_id=822846757]
 disabled = true
 
-[node name="PartitionVisual" parent="Walls"]
+[node name="PartitionVisual" parent="Walls" parent_id_path=PackedInt32Array(600785410) index="9" unique_id=1579245347]
 visible = false
 
-[node name="Nurse" parent="."]
+[node name="Nurse" parent="." index="4" unique_id=2096955841]
 visible = false
 monitoring = false
 
-[node name="Exit" parent="."]
+[node name="Exit" parent="." index="5" unique_id=832463899]
 position = Vector2(100, 445)
 display_name = "Door to ward"
 target_room = "res://scenes/rooms/ward.tscn"
 target_spawn = Vector2(750, 410)
 
-[node name="Label" parent="Exit"]
+[node name="Label" parent="Exit" index="2" unique_id=1138694009]
 text = "Ward"
 
-[node name="Player" parent="."]
+[node name="Player" parent="." index="6" unique_id=1745402478]
 position = Vector2(200, 400)
+
+[node name="Fade" parent="UI" parent_id_path=PackedInt32Array(1168213456) index="5" unique_id=104365174]
+visible = true
